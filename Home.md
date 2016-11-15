@@ -31,4 +31,3 @@ fails and does not respond anymore.
 Debugging:
 
 When running a program with timers, it is awkward to stop the program. You can stop the timers individually by just typing "TIMER 0, STOP", this works also when the output view overwrites your input. There is a faster way to stop execution of all timers by entering a empty BASIC line, e.g. just enter "1" (make sure you use a line number you don't actually need, since this will be lost).
-
