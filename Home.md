@@ -12,8 +12,10 @@ AUTORUN ON doesn't do the trick. In this situation a device reset is the only wa
 
 Upload BASIC program and issue at the the end:
 
+`
 AUTORUN ON
 REBOOT   <-- here you need to be quick and disconnect the bluetooth connection
+`
 
 When you have been fast enough the device executes "AUTORUN ON" and everything runs normal.
 If you are too slow, the device will not start to work until you issue a manual hard reset.
