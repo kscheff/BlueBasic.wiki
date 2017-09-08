@@ -60,3 +60,5 @@ In case you want a CHARACTERISTICS to send or return not only a single variable 
 2520 RETURN
 ```
 You can however use U() in a different subroutine via `DIM U(8)` for new memory which will not conflict with the previous CHARACTERISTICS.
+
+When using DIM multiple times with the same variable name in the main program (outside from GOSUB) it will eat up the heap space.
