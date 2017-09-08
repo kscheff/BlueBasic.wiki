@@ -41,7 +41,7 @@ It is quite challenging to keep the BLE connection alive when you need to proces
 
 Memory space and especially the number of variables is very limited. So one way out is to utilize DIM arrays to increase the variable name space. You can reuse arrays in a GOSUB routine, since it overlays a new temporary memory space on the heap. When the interpreter give back control to the stack, this temporary space gets deallocated from heap.
 
-In case you want a CHARACTERISTICS to send or return not only a single variable (with a fixes size of 4 bytes) you can use arrays. The number of bytes the CHARACTERISTICS uses depends on the array size. The array size is defined by the main program, so you should not use a shadow DIM array in a GOSUB routine for this variable. 
+In case you want a CHARACTERISTICS to send or return not only a single variable (with a fixed size of 4 bytes) you can use arrays. The number of bytes the CHARACTERISTICS uses depends on the array size. The array size is defined by the main program, so you should not use a shadow DIM array in a GOSUB routine for this variable. 
 
 ```
 10 DIM U(12)
