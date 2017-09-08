@@ -39,7 +39,7 @@ Pitfalls:
 
 It is quite challenging to keep the BLE connection alive when you need to process data in between. This is especially true when receiving asynchronously data via UART. But this happens as well when you specify a ONREAD GOSUB statement with lengthy processing before it returns. The first goal is to keep the interrupt processing as short as possible (TI claims in its software development manual for the BLE Stack < 2ms). With BlueBasic only a few lines of code easily run longer than 2ms. Thus we need to give the control back to the stack by "task switching" essentially breaking a lengthy processing into smaller pieces. This can be done by inserting `DELAY x` commands to give the stack time for urgent housekeeping.
 
-Memory space and especially the number of variables is very limited. So one way out is to utilize DIM arrays to increase the variable name space. You can reuse arrays in a GOSUB routine, since it overlays a new temporary memory space on the heap. When the interpreter give back control to the stack, this temporary space gets deallocated from heap. Be aware that not only the `RETURN` statement but also the `DELAY x' statement does so!
+Memory space and especially the number of variables is very limited. So one way out is to utilize DIM arrays to increase the variable name space. You can reuse arrays in a GOSUB routine, since it overlays a new temporary memory space on the heap. When the interpreter give back control to the stack, this temporary space gets deallocated from heap.
 
 In case you want a CHARACTERISTICS to send or return not only a single variable (with a fixes size of 4 bytes) you can use arrays. The number of bytes the CHARACTERISTICS uses depends on the array size. The array size is defined by the main program, so you should not use a shadow DIM array in a GOSUB routine for this variable. 
 
@@ -59,4 +59,4 @@ In case you want a CHARACTERISTICS to send or return not only a single variable 
 2510 PRINT U(0),",",U(1),",",U(2)
 2520 RETURN
 ```
-You can however use U() in a different subroutine via `DIM U(8)` for new memory which will not conflict with the previous CHARACTERISTICS. However if you need to do "task switching" by `DELAY x` and later utilize `DIM U(8)` this will affect the CHARACTERISTICS!
+You can however use U() in a different subroutine via `DIM U(8)` for new memory which will not conflict with the previous CHARACTERISTICS.
